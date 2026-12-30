@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — ScreenShield</title>
+  <meta name="description" content="Bilingual English and Simplified Chinese Privacy Policy for ScreenShield (com.wencode.cover)." />
+  <link rel="icon" href="assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="ScreenShield icon" />
+        <span>ScreenShield</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a class="active" href="privacy-policy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <h1>Privacy Policy / 隐私政策</h1>
+    <p>
+      <strong>App:</strong> ScreenShield (<code>com.wencode.cover</code>) &nbsp;·&nbsp;
+      <strong>Developer:</strong> Wencode (<code>xwhder</code>) &nbsp;·&nbsp;
+      <strong>Effective Date:</strong> December 30, 2026
+    </p>
+
+    <div class="callout">
+      <strong>TL;DR:</strong> ScreenShield is 100% free, requires no account, contains no ads or analytics trackers of our own, and processes all photos, screenshots, videos, and audio strictly on your device. Bundled Google ML Kit SDK libraries may send limited technical diagnostics (never your media or detected text) to Google over HTTPS.
+      <br />
+      <strong>核心承诺：</strong>ScreenShield 完全免费、无需账号、不含广告与自有统计 SDK，所有照片、截图、视频与音频均在手机本地完成处理。内置的 Google ML Kit SDK 仅可能通过 HTTPS 向 Google 发送有限的运行诊断信息（绝不包含您的媒体画面、人脸或识别出的文字）。
+    </div>
+
+    <div class="lang-box">
+      <a href="#en">English</a>
+      <a href="#zh">简体中文</a>
+    </div>
+
+    <section id="en">
+      <h2>English</h2>
+
+      <h3>1. Media &amp; Content Stay On Your Device</h3>
+      <p>
+        ScreenShield runs optical character recognition (OCR), face detection, object detection/tracking, video rendering, and audio waveform extraction entirely on your Android device. We do not operate a backend server that receives, stores, or processes your photos, videos, audio tracks, extracted text, or custom Privacy Vault keywords.
+      </p>
+      <ul>
+        <li>No account registration, email login, or profile is required.</li>
+        <li>No photos, screenshots, video frames, faces, audio clips, or OCR text are ever uploaded by ScreenShield.</li>
+        <li>Automatic speech-to-text transcription is not included; audio muting and 1 kHz beep segments are placed manually by you using local RMS waveform peaks.</li>
+        <li>EXIF/GPS and camera metadata are automatically stripped when exporting redacted images.</li>
+      </ul>
+
+      <h3>2. Local Encrypted Storage</h3>
+      <p>
+        Custom keywords saved in your <strong>Privacy Vault</strong> are encrypted locally using AES-256-GCM with keys stored inside the Android Keystore. App preferences and recent export history entries remain solely in local app storage. Cloud backup is explicitly disabled (<code>android:allowBackup="false"</code>).
+      </p>
+
+      <h3>3. Third-Party SDK Diagnostics (Google ML Kit)</h3>
+      <p>
+        ScreenShield bundles on-device machine learning models from <strong>Google ML Kit</strong> (Text Recognition, Face Detection, and Object Detection) and media libraries from <strong>AndroidX Media3</strong>. Even with bundled offline models, Google ML Kit's SDK documentation states that it may automatically collect limited technical diagnostic and performance metrics over HTTPS, including:
+      </p>
+      <ul>
+        <li>Device specs (manufacturer, model, OS version, available ML hardware accelerators)</li>
+        <li>Application info (package name and app version)</li>
+        <li>Per-installation diagnostic identifiers and API latency/error codes</li>
+      </ul>
+      <p>
+        According to Google ML Kit's privacy disclosures, this diagnostic telemetry does <strong>not</strong> contain your images, video frames, faces, audio, or recognized text, and is used solely for SDK diagnostics and performance improvement. We do not integrate any advertising SDK, crash analytics SDK, or third-party tracking SDK.
+      </p>
+
+      <h3>4. Android Permissions Used</h3>
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Source</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code></td>
+            <td>ScreenShield</td>
+            <td>Keeps user-initiated local video export running reliably with a visible progress notification.</td>
+          </tr>
+          <tr>
+            <td><code>FOREGROUND_SERVICE_DATA_SYNC</code> (Android ≤ 14)</td>
+            <td>ScreenShield</td>
+            <td>Legacy foreground service compatibility for background export on API 34 and earlier.</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>ScreenShield</td>
+            <td>Shows video export progress and a cancel button in the notification shade.</td>
+          </tr>
+          <tr>
+            <td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> / <code>WAKE_LOCK</code></td>
+            <td>Merged by Google ML Kit / AndroidX</td>
+            <td>Not declared directly by ScreenShield; merged transitively by bundled Google ML Kit / DataTransport / AndroidX dependencies for SDK diagnostics and reliable local processing.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        ScreenShield requests <strong>zero</strong> broad storage permissions (no <code>READ_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, or <code>READ_MEDIA_VIDEO</code>). You grant access only to the specific photo or video you pick through Android's system Photo Picker, and outputs are saved via <code>MediaStore</code>.
+      </p>
+
+      <h3>5. Data Retention &amp; Deletion</h3>
+      <p>
+        Because we do not collect or store your personal media or account data on any server, there is no remote account to delete. You can remove all local ScreenShield data (Privacy Vault keywords, history, cached timelines, and preferences) at any time via <strong>Settings → Apps → ScreenShield → Storage → Clear data</strong>, or by uninstalling the app. Exported photos/videos saved to your device Gallery remain under your control in your Gallery app.
+      </p>
+
+      <h3>6. Children's Privacy</h3>
+      <p>
+        ScreenShield is a general utility tool and is not directed at children under 13. We do not knowingly collect personal information from children.
+      </p>
+
+      <h3>7. Changes to This Policy</h3>
+      <p>
+        We may update this Privacy Policy when app features or dependencies change. Any updates will be published at this URL with a revised Effective Date.
+      </p>
+
+      <h3>8. Contact Us</h3>
+      <p>
+        For privacy questions or feedback, please open an issue at
+        <a href="https://github.com/xwhder/screenshield-legal/issues">https://github.com/xwhder/screenshield-legal/issues</a>.
+      </p>
+    </section>
+
+    <section id="zh">
+      <h2>简体中文</h2>
+
+      <h3>1. 媒体与隐私内容仅在本地处理</h3>
+      <p>
+        ScreenShield 的文字识别（OCR）、人脸检测、物体检测与跟踪、视频渲染导出及音频波形提取均在您的 Android 手机本地完成。我们不运营任何用于接收、存储或处理您的照片、视频、音轨、识别文字或隐私词库的后端服务器。
+      </p>
+      <ul>
+        <li>无需注册账号、无需登录、无需绑定手机号或邮箱。</li>
+        <li>ScreenShield 不会上传任何照片、截图、视频画面、人脸、音频片段或识别出的文字。</li>
+        <li>不包含自动语音转文字（ASR）；音频静音与 1kHz 嘟声片段完全由您依据本地音量波形手动标记。</li>
+        <li>导出脱敏图片时，自动清除 EXIF/GPS 与拍摄设备等元数据。</li>
+      </ul>
+
+      <h3>2. 本地加密存储与备份禁用</h3>
+      <p>
+        您保存在<strong>「常驻隐私词库」</strong>中的关键词使用 Android Keystore 托管的密钥以 AES-256-GCM 加密保存在本机。应用偏好与最近导出记录仅保存于本机应用私有目录，且已明确禁用系统云备份（<code>android:allowBackup="false"</code>）。
+      </p>
+
+      <h3>3. 第三方 SDK 诊断信息说明（Google ML Kit）</h3>
+      <p>
+        ScreenShield 内置了 <strong>Google ML Kit</strong> 离线端侧模型（文字识别、人脸检测、物体检测）及 <strong>AndroidX Media3</strong> 媒体框架。根据 Google ML Kit 官方隐私披露说明，即使使用内置离线模型，ML Kit SDK 仍可能通过 HTTPS 向 Google 自动上报有限的运行诊断与性能指标：
+      </p>
+      <ul>
+        <li>设备基础参数（厂商、型号、系统版本、可用 ML 硬件加速能力）</li>
+        <li>应用基础信息（包名、版本号）</li>
+        <li>单次安装级诊断标识符、接口耗时及错误码</li>
+      </ul>
+      <p>
+        上述诊断信息<strong>绝不包含</strong>您的图片、视频帧、人脸、音频或识别出的文字内容。除 Google ML Kit 外，ScreenShield 未集成任何广告 SDK、第三方统计分析或崩溃跟踪 SDK。
+      </p>
+
+      <h3>4. 权限说明</h3>
+      <table>
+        <thead>
+          <tr><th>权限名称</th><th>来源</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code></td>
+            <td>ScreenShield 声明</td>
+            <td>保障您发起的本地视频导出任务在锁屏或切换后台时持续运行，并展示进度通知。</td>
+          </tr>
+          <tr>
+            <td><code>FOREGROUND_SERVICE_DATA_SYNC</code>（Android ≤ 14）</td>
+            <td>ScreenShield 声明</td>
+            <td>兼容 Android 14 及以下系统的前台导出服务类型。</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>ScreenShield 声明</td>
+            <td>在通知栏显示视频导出进度与取消按钮。</td>
+          </tr>
+          <tr>
+            <td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> / <code>WAKE_LOCK</code></td>
+            <td>Google ML Kit / AndroidX 依赖合并</td>
+            <td>ScreenShield 自身未直接声明网络权限；系内置 Google ML Kit / DataTransport / AndroidX 依赖库自动合并，仅用于 SDK 运行诊断及本地导出防休眠。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        ScreenShield 申请<strong>零全盘存储权限</strong>（无 <code>READ_EXTERNAL_STORAGE</code>、<code>READ_MEDIA_IMAGES</code>、<code>READ_MEDIA_VIDEO</code>）。您仅通过系统 Photo Picker 临时授权所选的单个文件，导出结果通过 <code>MediaStore</code> 写入相册。
+      </p>
+
+      <h3>5. 数据留存与删除</h3>
+      <p>
+        我们不在服务器保存任何用户账号或媒体文件。您随时可以通过 <strong>系统设置 → 应用 → ScreenShield → 存储 → 清除数据</strong> 或直接卸载应用，彻底删除本地隐私词库、历史记录、缓存及偏好设置。已导出到系统相册的成品由您自行在相册中管理或删除。
+      </p>
+
+      <h3>6. 未成年人隐私</h3>
+      <p>
+        ScreenShield 为通用隐私工具，不面向 13 周岁以下儿童设计，亦不会主动收集儿童个人信息。
+      </p>
+
+      <h3>7. 政策更新</h3>
+      <p>
+        如应用功能或依赖发生变化，我们将更新本页面并修订顶部生效日期。
+      </p>
+
+      <h3>8. 联系我们</h3>
+      <p>
+        如对隐私保护有任何疑问或建议，请在
+        <a href="https://github.com/xwhder/screenshield-legal/issues">https://github.com/xwhder/screenshield-legal/issues</a>
+        提交 Issue。
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      ScreenShield (<code>com.wencode.cover</code>) · <a href="index.html">Overview</a> · <a href="support.html">Support</a>
+    </div>
+  </footer>
+</body>
+</html>
